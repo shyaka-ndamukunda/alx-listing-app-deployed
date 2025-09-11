@@ -1,7 +1,8 @@
+// components/properties/PropertyCard.tsx
 import React from 'react';
 import Image from 'next/image';
 import { Card } from '@/components/common/Card';
-import { Button } from '@/components/common/Button'; // <-- This line has been corrected
+import { Button } from '@/components/common/Button';
 import { Property } from '@/interfaces';
 
 interface PropertyCardProps {
