@@ -1,65 +1,138 @@
 // components/layout/Header.tsx
-import React from 'react';
+import React, { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { Button } from '@/components/common/Button';
-import { APP_NAME, NAVIGATION_LINKS, FILTER_LABELS } from '@/constants'; // Import FILTER_LABELS
+import { APP_NAME, NAVIGATION_LINKS, FILTER_LABELS } from '@/constants';
+import { IoIosSearch } from "react-icons/io";
 
 const Header: React.FC = () => {
+  const [activeCategory, setActiveCategory] = useState<string>('All');
+  
+  const categories = [
+    { name: 'Rooms', icon: '/icons/rooms.svg' },
+    { name: 'Mansion', icon: '/icons/mansion.svg' },
+    { name: 'Countryside', icon: '/icons/countryside.svg' },
+    { name: 'Villa', icon: '/icons/villa.svg' },
+    { name: 'Tropical', icon: '/icons/tropical.svg' },
+    { name: 'New', icon: '/icons/new.svg' },
+    { name: 'Amazing pool', icon: '/icons/pool.svg' },
+    { name: 'Beach house', icon: '/icons/beach_house.svg' },
+    { name: 'Island', icon: '/icons/island.svg' },
+    { name: 'Camping', icon: '/icons/camping.svg' },
+    { name: 'Apartment', icon: '/icons/apartment.svg' },
+    { name: 'House', icon: '/icons/house.svg' },
+    { name: 'Lakefront', icon: '/icons/lakefront.svg' },
+    { name: 'Farm house', icon: '/icons/farm_house.svg' },
+    { name: 'Treehouse', icon: '/icons/treehouse.svg' },
+    { name: 'Cabins', icon: '/icons/cabins.svg' },
+    { name: 'Castles', icon: '/icons/castles.svg' },
+    { name: 'Lakeside', icon: '/icons/lakeside.svg' },
+  ];
+
   return (
-    <header className="bg-white shadow-sm py-4">
-      <div className="container mx-auto px-4 flex flex-wrap justify-between items-center">
+    <header className="bg-white sticky top-0 z-50 shadow-md">
+      {/* Top Banner */}
+      <div className="bg-[#487669] text-white text-sm text-center py-2 flex items-center justify-center">
+        <span className="mr-2">
+          <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 inline-block" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+        </span>
+        Overseas trip? Get the latest information on travel guides
+        <a href="#" className="ml-2 underline font-semibold">
+          More Info
+        </a>
+      </div>
+
+      <div className="container mx-auto px-4 py-4 md:flex md:items-center md:justify-between">
         {/* Logo and App Name */}
         <Link href="/" className="flex items-center space-x-2 mb-4 md:mb-0">
-          <Image
-            src="/assets/logo.svg" // Make sure logo.svg is in public/assets
-            alt={`${APP_NAME} Logo`}
-            width={32}
-            height={32}
-            className="rounded-full"
-          />
-          <span className="text-2xl font-bold text-gray-800">{APP_NAME}</span>
+          <span className="text-2xl font-bold text-gray-800">alx</span>
         </Link>
-
-        {/* Search Bar (Placeholder) */}
-        <div className="w-full md:w-auto flex-grow max-w-lg mx-auto md:mx-0 mb-4 md:mb-0">
-          <input
-            type="text"
-            placeholder="Search for properties..."
-            className="w-full p-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500"
-          />
+        
+        {/* Search Bar */}
+        <div className="flex-1 max-w-2xl mx-auto mt-4 md:mt-0 px-4 py-2 border rounded-full shadow-sm flex items-center justify-between space-x-4">
+          <div className="flex-1 flex items-center justify-between">
+            <div className="flex flex-col flex-1 px-2 border-r">
+              <span className="text-xs font-semibold">Location</span>
+              <input
+                type="text"
+                placeholder="Search for destination"
+                className="text-sm border-none focus:outline-none placeholder-gray-400"
+              />
+            </div>
+            <div className="flex flex-col flex-1 px-2 border-r">
+              <span className="text-xs font-semibold">Check in</span>
+              <input
+                type="text"
+                placeholder="Add date"
+                className="text-sm border-none focus:outline-none placeholder-gray-400"
+              />
+            </div>
+            <div className="flex flex-col flex-1 px-2 border-r">
+              <span className="text-xs font-semibold">Check out</span>
+              <input
+                type="text"
+                placeholder="Add date"
+                className="text-sm border-none focus:outline-none placeholder-gray-400"
+              />
+            </div>
+            <div className="flex flex-col flex-1 px-2">
+              <span className="text-xs font-semibold">People</span>
+              <input
+                type="text"
+                placeholder="Add guest"
+                className="text-sm border-none focus:outline-none placeholder-gray-400"
+              />
+            </div>
+          </div>
+          <button className="p-2 bg-[#487669] text-white rounded-full">
+            <IoIosSearch className="w-4 h-4" />
+          </button>
         </div>
-
+        
         {/* Navigation Links and User Actions */}
         <nav className="w-full flex-grow md:w-auto md:flex justify-end items-center space-x-4">
-          {/* Types of Accommodation (simplified for now, actual implementation might be a dropdown) */}
-          <div className="hidden lg:flex items-center space-x-4 text-gray-600">
-            <span className="font-medium">Rooms</span>
-            <span className="font-medium">Mansion</span>
-            <span className="font-medium">Countryside</span>
-            {/* Add more categories here or make dynamic */}
-          </div>
-
           <Button label="Sign In" variant="outline" size="small" className="hidden sm:inline-flex" />
-<Button label="Sign Up" size="small" />
-          {/* Hamburger menu for mobile - placeholder */}
-          <button className="md:hidden text-gray-600 hover:text-indigo-600 ml-4">
-            <svg
-              className="w-6 h-6"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth="2"
-                d="M4 6h16M4 12h16m-7 6h7"
-              ></path>
-            </svg>
-          </button>
+          <Button label="Sign Up" size="small" />
         </nav>
+      </div>
+
+      {/* Categories and Filters */}
+      <div className="container mx-auto px-4 py-4 border-t border-gray-200">
+        <div className="flex items-center justify-between overflow-x-auto whitespace-nowrap scrollbar-hide">
+          <div className="flex space-x-6 mr-8">
+            {categories.map((cat) => (
+              <div
+                key={cat.name}
+                className={`flex flex-col items-center justify-center p-2 cursor-pointer transition-colors duration-200 border-b-2 ${
+                  activeCategory === cat.name ? 'border-[#487669] text-[#487669]' : 'border-transparent text-gray-600 hover:text-gray-900'
+                }`}
+                onClick={() => setActiveCategory(cat.name)}
+              >
+                <Image src={cat.icon} alt={cat.name} width={24} height={24} />
+                <span className="mt-1 text-xs">{cat.name}</span>
+              </div>
+            ))}
+          </div>
+          <div className="flex items-center space-x-4">
+            <button className="flex items-center px-4 py-2 border rounded-full shadow-sm text-gray-700">
+              <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zM4 14a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1v-2zM4 21a1 1 0 011-1h10a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1v-2z" />
+              </svg>
+              Filter
+            </button>
+            <div className="relative">
+              <button className="flex items-center px-4 py-2 border rounded-full shadow-sm text-gray-700">
+                Sort by: Highest Price
+                <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
       </div>
     </header>
   );
