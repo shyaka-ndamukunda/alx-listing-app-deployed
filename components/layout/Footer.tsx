@@ -43,7 +43,7 @@ const Footer: React.FC = () => {
           <ul className="space-y-2 text-sm">
             <li><Link href="#" className="hover:text-white transition-colors duration-200">Support</Link></li>
             <li><Link href="#" className="hover:text-white transition-colors duration-200">Cancel booking</Link></li>
-            <li><Link href="#" className="hover:text-white transition-colors duration-200">Refund Process</Link></li>
+            <li><Link href="#" className="hover:text-white transition-colors duration-200">Refunds Process</Link></li>
           </ul>
         </div>
       </div>

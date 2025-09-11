@@ -1,14 +1,12 @@
 // components/layout/Header.tsx
 import React, { useState } from 'react';
-import Link from 'next/link';
 import Image from 'next/image';
-import { Button } from '@/components/common/Button';
-import { APP_NAME, NAVIGATION_LINKS, FILTER_LABELS } from '@/constants';
+import Link from 'next/link';
 import { IoIosSearch } from "react-icons/io";
 
 const Header: React.FC = () => {
   const [activeCategory, setActiveCategory] = useState<string>('All');
-  
+
   const categories = [
     { name: 'Rooms', icon: '/icons/rooms.svg' },
     { name: 'Mansion', icon: '/icons/mansion.svg' },
@@ -45,12 +43,16 @@ const Header: React.FC = () => {
         </a>
       </div>
 
-      <div className="container mx-auto px-4 py-4 md:flex md:items-center md:justify-between">
-        {/* Logo and App Name */}
-        <Link href="/" className="flex items-center space-x-2 mb-4 md:mb-0">
-          <span className="text-2xl font-bold text-gray-800">alx</span>
-        </Link>
-        
+      {/* Main Navigation and Search Bar */}
+      <nav className="container mx-auto px-4 py-4 md:flex md:items-center md:justify-between">
+        <div className="flex items-center justify-between">
+          <div className="flex items-center space-x-2">
+            <Link href="/" className="text-2xl font-bold text-gray-800 flex items-center">
+              <span className="text-[#487669]">alx</span>
+            </Link>
+          </div>
+        </div>
+
         {/* Search Bar */}
         <div className="flex-1 max-w-2xl mx-auto mt-4 md:mt-0 px-4 py-2 border rounded-full shadow-sm flex items-center justify-between space-x-4">
           <div className="flex-1 flex items-center justify-between">
@@ -91,13 +93,17 @@ const Header: React.FC = () => {
             <IoIosSearch className="w-4 h-4" />
           </button>
         </div>
-        
-        {/* Navigation Links and User Actions */}
-        <nav className="w-full flex-grow md:w-auto md:flex justify-end items-center space-x-4">
-          <Button label="Sign In" variant="outline" size="small" className="hidden sm:inline-flex" />
-          <Button label="Sign Up" size="small" />
-        </nav>
-      </div>
+
+        {/* Auth Buttons */}
+        <div className="hidden md:flex items-center space-x-4">
+          <Link href="/login">
+            <button className="px-4 py-2 text-gray-800 rounded-full">Sign in</button>
+          </Link>
+          <Link href="/signup">
+            <button className="px-4 py-2 bg-gray-200 text-gray-800 rounded-full">Sign up</button>
+          </Link>
+        </div>
+      </nav>
 
       {/* Categories and Filters */}
       <div className="container mx-auto px-4 py-4 border-t border-gray-200">
